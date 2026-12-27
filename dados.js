@@ -33,7 +33,9 @@ async function db(method = 'GET', data, tag, version) {
   const vault = storage(mpToken())
   const headers = { 'Content-Type': 'application/json' }
   if (method === 'GET') headers['X-Firebase-ETag'] = 'true'
-  if (method === 'PUT') headers['if-match'] = tag
+  // Em um banco vazio, null_etag significa que ainda não há versão para comparar.
+  // O primeiro PUT deve ser simples; as próximas gravações continuam condicionais.
+  if (method === 'PUT' && tag && tag !== 'null_etag') headers['if-match'] = tag
   // O Firebase não aceita parâmetros de consulta junto com if-match.
   // O PUT já não precisa devolver o corpo da resposta, então não use print=silent.
   const r = await fetch(vault.url, {
@@ -52,7 +54,11 @@ async function db(method = 'GET', data, tag, version) {
     'O Firebase bloqueou o acesso. Confira as regras para nena_v2 no guia.',
     503,
   )
-  check(r.ok, 'Banco de dados temporariamente indisponível.', 503)
+  if (!r.ok) {
+    const detail = method === 'PUT' ? (await r.text().catch(() => '')).trim() : ''
+    console.error('Firebase rejeitou a operação', r.status, detail.slice(0, 500))
+    throw new Falha(503, `Firebase recusou a gravação (HTTP ${r.status}). Confira as regras de nena_v2 e MP_ACCESS_TOKEN.`)
+  }
   if (method === 'PUT') return true
   const blob = await r.json()
   try {
