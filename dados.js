@@ -34,7 +34,9 @@ async function db(method = 'GET', data, tag, version) {
   const headers = { 'Content-Type': 'application/json' }
   if (method === 'GET') headers['X-Firebase-ETag'] = 'true'
   if (method === 'PUT') headers['if-match'] = tag
-  const r = await fetch(vault.url + (method === 'PUT' ? '?print=silent' : ''), {
+  // O Firebase não aceita parâmetros de consulta junto com if-match.
+  // O PUT já não precisa devolver o corpo da resposta, então não use print=silent.
+  const r = await fetch(vault.url, {
     method,
     headers,
     body: method === 'PUT' ? JSON.stringify(vault.pack(data, version)) : undefined,
