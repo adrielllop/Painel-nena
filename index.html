@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel da Nena • Tupperware da Nena</title><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#fffdfa">
+<link rel="icon" href="nena.webp"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="estilo.css">
+<script defer src="base.js"></script><script defer src="tela.js"></script></head>
+<body><div id="mode"></div>
+<div id="gate"><div class="lockbox col"><div class="brand" aria-label="Tupperware da Nena"></div><h1>Painel da Nena</h1><div id="gateText"><p>Carregando vendas e produtos…</p></div></div></div>
+<div id="admin" hidden>
+<aside><div class="brand" aria-label="Tupperware da Nena"></div>
+<nav><b class="tiny muted">Administração</b>
+<button data-page="inicio"><i data-icon="layout-grid"></i><span>Visão geral</span></button>
+<button data-page="produtos"><i data-icon="package"></i><span>Produtos</span></button>
+<button data-page="vendas"><i data-icon="receipt-text"></i><span>Vendas</span><em id="open-count" hidden></em></button>
+<button data-page="loja"><i data-icon="settings"></i><span>Minha loja</span></button>
+</nav>
+<div class="aside-bottom">
+<div class="place"><i data-stars></i><h3>Rio Verde, GO</h3><p>Entrega por conta do cliente</p></div>
+<p class="muted">Painel sem senha</p>
+</div></aside>
+<main><div class="wrap">
+<div class="mobile-head line"><div class="brand" aria-label="Tupperware da Nena"></div><small>Painel sem senha</small></div>
+<header class="line"><div><span class="tiny rose">Painel da Nena</span><h1 id="heading">Visão geral</h1></div>
+<div class="row"><button class="round refresh" data-refresh title="Atualizar" aria-label="Atualizar painel"><i data-icon="refresh-cw" data-size="19"></i></button><button class="btn" id="new" data-add><i data-icon="plus" data-size="19"></i> Novo produto</button></div></header>
+<div id="notice" hidden></div>
+<div id="view"></div>
+</div></main>
+</div>
+<dialog aria-labelledby="modalTitle"><div id="pane"></div></dialog><div id="toast" role="status" hidden></div>
+<noscript>Ative o JavaScript para abrir o painel.</noscript>
+</body></html>
